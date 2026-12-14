@@ -33,6 +33,7 @@ The Foundation is distinct from the MMS (Mortality and Morbidity Statistics) lin
   - Click to open the About panel
   - The panel also appears automatically on your first visit
   - Check "Don't show on startup" to suppress the auto-show
+  - Shared links skip this panel. Click ⓘ to open it at any time.
   - Scroll down for the keyboard shortcuts reference
 
 ### share-button

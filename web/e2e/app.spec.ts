@@ -11,6 +11,22 @@ import { test, expect } from '@playwright/test';
  */
 
 test.describe('Initial Load', () => {
+  test('shared links skip About without changing the startup preference', async ({ page }) => {
+    const snapshot = Buffer.from(JSON.stringify({
+      v: 'unknown', ops: [['select', '169360210']],
+    })).toString('base64url');
+    const about = page.locator('.about-panel');
+    await page.goto('/');
+    await expect(about).toBeVisible();
+    await page.goto('/?s=' + snapshot);
+    await expect(page.getByRole('heading', { name: 'Diabetes mellitus in pregnancy' })).toBeVisible();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(about).toBeHidden();
+    await page.getByTitle('About this tool').click();
+    await expect(about).toBeVisible();
+    expect(await page.evaluate(() => localStorage.getItem('icd11-hide-about'))).toBeNull();
+  });
+
   test('app loads and shows header', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('.app-header h1')).toHaveText('ICD-11 Foundation Explorer');

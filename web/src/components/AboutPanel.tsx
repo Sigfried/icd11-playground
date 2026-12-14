@@ -9,7 +9,6 @@ import type { HelpContent } from '../utils/parseHelpContent';
 import './AboutPanel.css';
 
 const COMING_SOON = [
-  'Shareable URLs for specific neighborhoods',
   'Guided tour for new users',
   'Polyhierarchy occurrence navigation (jump between a concept\'s multiple locations)',
   'Relationship type labels on edges',

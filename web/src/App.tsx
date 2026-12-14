@@ -1,5 +1,6 @@
 import { useCallback, useState, useEffect } from 'react';
 import { useAppStore } from './store/appStore';
+import { getSnapshotFromUrl } from './state/snapshotUrl';
 import { TreeView } from './components/TreeView';
 import { NodeLinkView } from './components/NodeLinkView';
 import { DetailPanel } from './components/DetailPanel';
@@ -47,6 +48,8 @@ function LayoutToggle({ mode, onToggle }: { mode: string; onToggle: () => void }
 
 /** Runs init effects: graph load, history restore, URL snapshot, about panel. */
 function AppInit() {
+  // Snapshot replay removes the query parameter before startup finishes.
+  const [sharedLink] = useState(() => Boolean(getSnapshotFromUrl()));
   const initGraph = useAppStore(s => s.initGraph);
   const initHistory = useAppStore(s => s.initHistory);
   const applyUrlSnapshot = useAppStore(s => s.applyUrlSnapshot);
@@ -71,13 +74,13 @@ function AppInit() {
     if (graphReady && historyInitComplete) applyUrlSnapshot();
   }, [graphReady, historyInitComplete, applyUrlSnapshot]);
 
-  // Auto-show About panel on first visit
+  // Shared links open directly on the diagram without changing the preference.
   useEffect(() => {
-    if (!graphReady || pendingRestore) return;
+    if (sharedLink || !graphReady || pendingRestore) return;
     if (!localStorage.getItem('icd11-hide-about')) {
       setShowAbout(true);
     }
-  }, [graphReady, pendingRestore, setShowAbout]);
+  }, [sharedLink, graphReady, pendingRestore, setShowAbout]);
 
   return null;
 }
